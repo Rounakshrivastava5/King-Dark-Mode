@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "King Dark Mode",
+  "version": "0.1.0",
+  "description": "Forces a dark mode on any website, even ones without native support.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*", "file:///*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "King Dark Mode",
+    "default_popup": "popup/index.html"
+  },
+  "commands": {
+    "toggle-site": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Toggle dark mode for the current site"
+    },
+    "toggle-global": {
+      "suggested_key": { "default": "Alt+Shift+G" },
+      "description": "Turn King Dark Mode on/off everywhere"
+    }
+  }
+}

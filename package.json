@@ -1,0 +1,19 @@
+{
+  "name": "king-dark-mode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that forces a dark mode on any website.",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && vite build -c vite.content.config.ts",
+    "watch:main": "vite build --watch --mode development",
+    "watch:content": "vite build -c vite.content.config.ts --watch --mode development",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
